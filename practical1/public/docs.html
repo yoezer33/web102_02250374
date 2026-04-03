@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media API Documentation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+      background-color: #f9f9f9;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1, h2, h3 {
+      color: #0066cc;
+    }
+    h1 {
+      border-bottom: 2px solid #0066cc;
+      padding-bottom: 10px;
+    }
+    .endpoint {
+      margin-bottom: 30px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 20px;
+    }
+    .method {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 5px;
+      color: white;
+      font-weight: bold;
+      font-size: 0.9em;
+      min-width: 60px;
+      text-align: center;
+    }
+    .get { background-color: #61affe; }
+    .post { background-color: #49cc90; }
+    .put { background-color: #fca130; }
+    .delete { background-color: #f93e3e; }
+    .url {
+      margin-left: 10px;
+      font-family: 'Courier New', monospace;
+      font-size: 1.1em;
+      font-weight: bold;
+    }
+    pre {
+      background-color: #f5f5f5;
+      padding: 10px;
+      border-radius: 5px;
+      overflow-x: auto;
+      border: 1px solid #ddd;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 15px 0;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    .badge {
+      background-color: #6c757d;
+      color: white;
+      padding: 3px 7px;
+      border-radius: 12px;
+      font-size: 0.8em;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Social Media API Documentation</h1>
+  <p>This is the documentation for the Social Media API, a RESTful API for a platform similar to Instagram. The API supports JSON by default, and can also return XML when the <code>Accept: application/xml</code> header is provided.</p>
+  <p>Base URL: <code>http://localhost:3000</code></p>
+
+  <h2>Resources Overview</h2>
+  <ul>
+    <li><a href="#users">Users</a></li>
+    <li><a href="#posts">Posts</a></li>
+    <li><a href="#comments">Comments</a></li>
+    <li><a href="#likes">Likes</a></li>
+    <li><a href="#followers">Followers</a></li>
+  </ul>
+
+  <!-- Users Section -->
+  <h2 id="users">Users</h2>
+
+  <div class="endpoint">
+    <span class="method get">GET</span>
+    <span class="url">/users</span>
+    <p>Get a paginated list of users.</p>
+    <h3>Query Parameters</h3>
+    <table>
+      <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+      <tr><td>page</td><td>integer</td><td>Page number (default: 1)</td></tr>
+      <tr><td>limit</td><td>integer</td><td>Number of items per page (default: 10)</td></tr>
+    </table>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "count": 10,
+  "page": 1,
+  "total_pages": 5,
+  "pagination": {
+    "next": { "page": 2, "limit": 10 },
+    "prev": null
+  },
+  "data": [
+    {
+      "id": "1",
+      "username": "traveler",
+      "full_name": "Karma",
+      "profile_picture": "https://example.com/profiles/traveler.jpg",
+      "bio": "Travel photographer",
+      "created_at": "2023-01-15"
+    }
+  ]
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method get">GET</span>
+    <span class="url">/users/{id}</span>
+    <p>Get a specific user by ID.</p>
+    <h3>Path Parameters</h3>
+    <table>
+      <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+      <tr><td>id</td><td>string</td><td>User ID</td></tr>
+    </table>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "data": {
+    "id": "1",
+    "username": "traveler",
+    "full_name": "Karma",
+    "profile_picture": "https://example.com/profiles/traveler.jpg",
+    "bio": "Travel photographer",
+    "created_at": "2023-01-15"
+  }
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method post">POST</span>
+    <span class="url">/users</span>
+    <p>Create a new user.</p>
+    <h3>Request Body</h3>
+    <pre>{
+  "username": "new_traveler",
+  "email": "new@example.com",
+  "password": "securepassword",
+  "full_name": "New Traveler",
+  "bio": "Adventure seeker"
+}</pre>
+    <h3>Response (201 Created)</h3>
+    <pre>{
+  "success": true,
+  "data": {
+    "id": "51",
+    "username": "new_traveler",
+    "full_name": "New Traveler",
+    "email": "new@example.com",
+    "profile_picture": "default-profile.jpg",
+    "bio": "Adventure seeker",
+    "created_at": "2023-03-20"
+  }
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method put">PUT</span>
+    <span class="url">/users/{id}</span>
+    <p>Update a user (only authenticated user can update their own profile). Requires <code>X-User-Id</code> header.</p>
+    <h3>Headers</h3>
+    <pre>X-User-Id: 1</pre>
+    <h3>Request Body (partial updates allowed)</h3>
+    <pre>{
+  "full_name": "Updated Name",
+  "bio": "New bio"
+}</pre>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "data": {
+    "id": "1",
+    "username": "traveler",
+    "full_name": "Updated Name",
+    "profile_picture": "...",
+    "bio": "New bio",
+    "created_at": "2023-01-15"
+  }
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method delete">DELETE</span>
+    <span class="url">/users/{id}</span>
+    <p>Delete a user (only authenticated user can delete their own account). Requires <code>X-User-Id</code> header.</p>
+    <h3>Headers</h3>
+    <pre>X-User-Id: 1</pre>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "data": {}
+}</pre>
+  </div>
+
+  <!-- Posts Section -->
+  <h2 id="posts">Posts</h2>
+
+  <div class="endpoint">
+    <span class="method get">GET</span>
+    <span class="url">/posts</span>
+    <p>Get a paginated list of posts, optionally filtered by user.</p>
+    <h3>Query Parameters</h3>
+    <table>
+      <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+      <tr><td>page</td><td>integer</td><td>Page number (default: 1)</td></tr>
+      <tr><td>limit</td><td>integer</td><td>Items per page (default: 10)</td></tr>
+      <tr><td>user_id</td><td>string</td><td>Filter by user ID</td></tr>
+    </table>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "count": 10,
+  "page": 1,
+  "total_pages": 5,
+  "pagination": { ... },
+  "data": [
+    {
+      "id": "101",
+      "caption": "Beautiful sunset",
+      "image": "https://example.com/images/sunset.jpg",
+      "user_id": "1",
+      "created_at": "2023-02-10",
+      "user": {
+        "id": "1",
+        "username": "traveler",
+        "full_name": "Karma",
+        "profile_picture": "..."
+      }
+    }
+  ]
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method get">GET</span>
+    <span class="url">/posts/{id}</span>
+    <p>Get a specific post by ID.</p>
+    <h3>Path Parameters</h3>
+    <table><tr><td>id</td><td>string</td><td>Post ID</td></tr></table>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "data": {
+    "id": "101",
+    "caption": "Beautiful sunset",
+    "image": "...",
+    "user_id": "1",
+    "created_at": "2023-02-10",
+    "user": { ... }
+  }
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method post">POST</span>
+    <span class="url">/posts</span>
+    <p>Create a new post. Requires <code>X-User-Id</code> header.</p>
+    <h3>Headers</h3>
+    <pre>X-User-Id: 1</pre>
+    <h3>Request Body</h3>
+    <pre>{
+  "caption": "My first post",
+  "image": "https://example.com/images/post.jpg"
+}</pre>
+    <h3>Response (201 Created)</h3>
+    <pre>{
+  "success": true,
+  "data": {
+    "id": "201",
+    "caption": "My first post",
+    "image": "https://example.com/images/post.jpg",
+    "user_id": "1",
+    "created_at": "2023-03-21"
+  }
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method put">PUT</span>
+    <span class="url">/posts/{id}</span>
+    <p>Update a post (only owner). Requires <code>X-User-Id</code> header.</p>
+    <h3>Headers</h3>
+    <pre>X-User-Id: 1</pre>
+    <h3>Request Body</h3>
+    <pre>{
+  "caption": "Updated caption"
+}</pre>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "data": {
+    "id": "101",
+    "caption": "Updated caption",
+    "image": "...",
+    "user_id": "1",
+    "created_at": "2023-02-10"
+  }
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method delete">DELETE</span>
+    <span class="url">/posts/{id}</span>
+    <p>Delete a post (only owner). Requires <code>X-User-Id</code> header.</p>
+    <h3>Headers</h3>
+    <pre>X-User-Id: 1</pre>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "data": {}
+}</pre>
+  </div>
+
+  <!-- Comments Section -->
+  <h2 id="comments">Comments</h2>
+
+  <div class="endpoint">
+    <span class="method get">GET</span>
+    <span class="url">/comments?post_id={post_id}</span>
+    <p>Get all comments for a specific post. Requires <code>post_id</code> query parameter.</p>
+    <h3>Query Parameters</h3>
+    <table>
+      <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+      <tr><td>post_id</td><td>string</td><td>ID of the post (required)</td></tr>
+      <tr><td>page</td><td>integer</td><td>Page number</td></tr>
+      <tr><td>limit</td><td>integer</td><td>Items per page</td></tr>
+    </table>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "count": 5,
+  "page": 1,
+  "total_pages": 1,
+  "data": [
+    {
+      "id": "301",
+      "text": "Great photo!",
+      "post_id": "101",
+      "user_id": "2",
+      "created_at": "2023-02-11",
+      "user": {
+        "id": "2",
+        "username": "photo_lover",
+        "profile_picture": "..."
+      }
+    }
+  ]
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method get">GET</span>
+    <span class="url">/comments/{id}</span>
+    <p>Get a specific comment by ID.</p>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "data": {
+    "id": "301",
+    "text": "Great photo!",
+    "post_id": "101",
+    "user_id": "2",
+    "created_at": "2023-02-11",
+    "user": { ... }
+  }
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method post">POST</span>
+    <span class="url">/comments</span>
+    <p>Add a comment to a post. Requires <code>X-User-Id</code> header.</p>
+    <h3>Headers</h3>
+    <pre>X-User-Id: 1</pre>
+    <h3>Request Body</h3>
+    <pre>{
+  "post_id": "101",
+  "text": "Amazing!"
+}</pre>
+    <h3>Response (201 Created)</h3>
+    <pre>{
+  "success": true,
+  "data": {
+    "id": "302",
+    "text": "Amazing!",
+    "post_id": "101",
+    "user_id": "1",
+    "created_at": "2023-03-21"
+  }
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method put">PUT</span>
+    <span class="url">/comments/{id}</span>
+    <p>Update a comment (only owner). Requires <code>X-User-Id</code> header.</p>
+    <h3>Headers</h3>
+    <pre>X-User-Id: 1</pre>
+    <h3>Request Body</h3>
+    <pre>{
+  "text": "Updated comment"
+}</pre>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "data": {
+    "id": "301",
+    "text": "Updated comment",
+    "post_id": "101",
+    "user_id": "2",
+    "created_at": "2023-02-11"
+  }
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method delete">DELETE</span>
+    <span class="url">/comments/{id}</span>
+    <p>Delete a comment (only owner). Requires <code>X-User-Id</code> header.</p>
+    <h3>Headers</h3>
+    <pre>X-User-Id: 1</pre>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "data": {}
+}</pre>
+  </div>
+
+  <!-- Likes Section -->
+  <h2 id="likes">Likes</h2>
+
+  <div class="endpoint">
+    <span class="method get">GET</span>
+    <span class="url">/likes?post_id={post_id}</span>
+    <p>Get all likes for a specific post. Requires <code>post_id</code> query parameter.</p>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "count": 3,
+  "data": [
+    {
+      "id": "401",
+      "post_id": "101",
+      "user_id": "2",
+      "created_at": "2023-02-11",
+      "user": {
+        "id": "2",
+        "username": "photo_lover",
+        "profile_picture": "..."
+      }
+    }
+  ]
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method get">GET</span>
+    <span class="url">/likes/{id}</span>
+    <p>Get a specific like by ID.</p>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "data": {
+    "id": "401",
+    "post_id": "101",
+    "user_id": "2",
+    "created_at": "2023-02-11",
+    "user": { ... }
+  }
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method post">POST</span>
+    <span class="url">/likes</span>
+    <p>Like a post. Requires <code>X-User-Id</code> header.</p>
+    <h3>Headers</h3>
+    <pre>X-User-Id: 1</pre>
+    <h3>Request Body</h3>
+    <pre>{
+  "post_id": "101"
+}</pre>
+    <h3>Response (201 Created)</h3>
+    <pre>{
+  "success": true,
+  "data": {
+    "id": "402",
+    "post_id": "101",
+    "user_id": "1",
+    "created_at": "2023-03-21"
+  }
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method delete">DELETE</span>
+    <span class="url">/likes/{id}</span>
+    <p>Unlike a post (delete like). Requires <code>X-User-Id</code> header (must be the owner).</p>
+    <h3>Headers</h3>
+    <pre>X-User-Id: 1</pre>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "data": {}
+}</pre>
+  </div>
+
+  <!-- Followers Section -->
+  <h2 id="followers">Followers</h2>
+
+  <div class="endpoint">
+    <span class="method get">GET</span>
+    <span class="url">/followers?user_id={id}</span>
+    <p>Get followers of a user (people following this user).</p>
+    <h3>Query Parameters (provide one)</h3>
+    <table>
+      <tr><th>Parameter</th><th>Description</th></tr>
+      <tr><td>user_id</td><td>Get followers of this user</td></tr>
+      <tr><td>following_id</td><td>Get users this user is following</td></tr>
+    </table>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "count": 2,
+  "data": [
+    {
+      "id": "501",
+      "follower_id": "2",
+      "following_id": "1",
+      "created_at": "2023-01-20",
+      "follower": {
+        "id": "2",
+        "username": "photo_lover",
+        "profile_picture": "..."
+      },
+      "following": {
+        "id": "1",
+        "username": "traveler",
+        "profile_picture": "..."
+      }
+    }
+  ]
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method get">GET</span>
+    <span class="url">/followers/{id}</span>
+    <p>Get a specific follow relationship by ID.</p>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "data": {
+    "id": "501",
+    "follower_id": "2",
+    "following_id": "1",
+    "created_at": "2023-01-20",
+    "follower": { ... },
+    "following": { ... }
+  }
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method post">POST</span>
+    <span class="url">/followers</span>
+    <p>Follow a user. Requires <code>X-User-Id</code> header.</p>
+    <h3>Headers</h3>
+    <pre>X-User-Id: 1</pre>
+    <h3>Request Body</h3>
+    <pre>{
+  "following_id": "3"
+}</pre>
+    <h3>Response (201 Created)</h3>
+    <pre>{
+  "success": true,
+  "data": {
+    "id": "502",
+    "follower_id": "1",
+    "following_id": "3",
+    "created_at": "2023-03-21"
+  }
+}</pre>
+  </div>
+
+  <div class="endpoint">
+    <span class="method delete">DELETE</span>
+    <span class="url">/followers/{id}</span>
+    <p>Unfollow a user (delete follow relationship). Requires <code>X-User-Id</code> header (must be the follower).</p>
+    <h3>Headers</h3>
+    <pre>X-User-Id: 1</pre>
+    <h3>Response</h3>
+    <pre>{
+  "success": true,
+  "data": {}
+}</pre>
+  </div>
+
+  <h2>Content Negotiation</h2>
+  <p>By default, the API responds with JSON. To receive XML, include the header <code>Accept: application/xml</code> in your request.</p>
+
+  <h2>Error Responses</h2>
+  <p>When an error occurs, the API returns an appropriate HTTP status code and a JSON body like:</p>
+  <pre>{
+  "success": false,
+  "error": "Error message"
+}</pre>
+
+  <hr>
+  <p>Documentation generated for the Social Media API project.</p>
+</div>
+</body>
+</html>
